@@ -91,7 +91,7 @@ body:not([data-m="wrl"]) .wonly{display:none}
 <label class="f">Wave periods<small>s, comma separated</small><textarea id="per">1, 1.25, 1.5, 1.75, 2</textarea></label>
 </fieldset>
 <fieldset class="wonly"><legend>WRL tolerance</legend>
-<label class="f">Tolerance on x/L<small>± around L/10, and clearance from L/5 and 3L/10</small><input id="tol" type="number" step="0.005" min="0" value="0.02"></label>
+<label class="f">Tolerance on x/L<small>± around L/10, and clearance from L/5 and 3L/10; maximum 0.05</small><input id="tol" type="number" step="0.005" min="0" max="0.05" value="0.02"></label>
 </fieldset>
 <fieldset><legend>Conditioning check</legend>
 <label class="f">Condition number limit<small>dashed line on the chart</small><input id="cmax" type="number" step="0.5" min="1" value="6"></label>
@@ -130,7 +130,7 @@ body:not([data-m="wrl"]) .wonly{display:none}
 <script>
 {
 const g=9.81,$=id=>document.getElementById(id);
-const tolv=()=>Math.max(0,parseFloat($('tol').value)||0),wLo=()=>Math.max(.1-tolv(),(.2+tolv())/2.5),wHi=()=>Math.min(.1+tolv(),(.3-tolv())/2.5);
+const tolv=()=>Math.min(.05,Math.max(0,parseFloat($('tol').value)||0)),wLo=()=>Math.min(wHi(),Math.max(.1-tolv(),(.2+tolv())/2.5)),wHi=()=>Math.min(.1+tolv(),(.3-tolv())/2.5);
 const M={'3a':{name:'MF(3a)',lo:L=>.04*L,hi:L=>.95*L,r:.5,txt:()=>'0.04L ≤ x<sub>12</sub> ≤ 0.95L &nbsp;·&nbsp; x<sub>23</sub> = 0.50 x<sub>12</sub> &nbsp;·&nbsp; x<sub>13</sub> = 1.50 x<sub>12</sub>',src:'Wenneker &amp; Hofland (2014).'},
  '3b':{name:'MF(3b)',lo:L=>.05*L,hi:L=>2.96*L,r:.15,txt:()=>'0.05L ≤ x<sub>12</sub> ≤ 2.96L &nbsp;·&nbsp; x<sub>23</sub> = 0.15 x<sub>12</sub> &nbsp;·&nbsp; x<sub>13</sub> = 1.15 x<sub>12</sub>',src:'Wenneker &amp; Hofland (2014).'},
  'wrl':{name:'WRL',pick:1,lo:L=>wLo()*L,hi:L=>wHi()*L,r:1.5,txt:()=>`x<sub>12</sub> = L/10 &nbsp;·&nbsp; L/6 &lt; x<sub>13</sub> &lt; L/3, x<sub>13</sub> ≠ L/5, 3L/10 &nbsp;·&nbsp; x<sub>13</sub> chosen = (L/5 + 3L/10)/2 = L/4, so x<sub>23</sub> = 1.5 x<sub>12</sub>. For a range, cases share an array while x<sub>12</sub> stays within ±${tolv()} of L/10 (${wLo().toFixed(3)}L–${wHi().toFixed(3)}L); each group's x<sub>12</sub> is the mean of its cases' L/10.`,src:'Mansard &amp; Funke (1980), as implemented in the WRL spreadsheet (which uses Hunt (1979) for L; this page solves the dispersion relation exactly, within ~0.05%).'}};
@@ -228,7 +228,7 @@ $('f').addEventListener('input',e=>{$('toast').textContent='';const id=e.target.
  render()});
 $('grp').addEventListener('click',e=>{const r=e.target.closest('tr[data-g]');if(!r)return;sel=+r.dataset.g;render()});
 $('grp').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-g]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=+r.dataset.g;render()}});
-$('def').addEventListener('click',()=>{$('hmin').value='0.2';$('hmax').value='0.4';$('hn').value='5';$('tmin').value='1';$('tmax').value='2';$('tn').value='5';$('dep').value='0.2, 0.25, 0.3, 0.35, 0.4';$('per').value='1, 1.25, 1.5, 1.75, 2';$('cmax').value='6';render()});
+$('def').addEventListener('click',()=>{$('hmin').value='0.2';$('hmax').value='0.4';$('hn').value='5';$('tmin').value='1';$('tmax').value='2';$('tn').value='5';$('dep').value='0.2, 0.25, 0.3, 0.35, 0.4';$('per').value='1, 1.25, 1.5, 1.75, 2';$('cmax').value='6';$('tol').value='0.02';render()});
 $('cp').addEventListener('click',async()=>{
  const rows=[['method','depth_m','period_s','wavelength_m','x12_min_m','x12_max_m','group','x12_m','x23_m','x13_m','condition']].concat(P.cases.map(c=>[P.m.name,c.h,c.T,c.L.toFixed(4),c.lo.toFixed(4),c.hi.toFixed(4),c.gid,c.x.toFixed(4),c.x23.toFixed(4),c.x13.toFixed(4),c.C.toFixed(2)]));
  try{await navigator.clipboard.writeText(rows.map(r=>r.join(',')).join('\n'));$('toast').textContent='Cases copied as CSV.'}catch(e){$('toast').textContent='Copy blocked by the browser.'}
