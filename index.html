@@ -63,8 +63,8 @@ tr.pick{cursor:pointer}
 .stack-gap>*+*{margin-top:24px}
 body:not([data-m="wrl"]) .wonly{display:none}
 body[data-m="wrl"] .tonly{display:none}
-body[data-im="s"] .ronly,body[data-im="r"] .sonly{display:none!important}
-.seg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:10px;overflow:hidden;margin:4px 0 10px}
+body[data-im="s"] .ronly,body[data-im="s"] .ponly,body[data-im="r"] .sonly,body[data-im="r"] .ponly,body[data-im="p"] .sonly,body[data-im="p"] .ronly{display:none!important}
+.seg2{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--ink);border-radius:10px;overflow:hidden;margin:4px 0 10px}
 .seg2 input{position:absolute;opacity:0;width:1px;height:1px}.seg2 label{text-align:center;padding:10px 6px;cursor:pointer;font-weight:600;font-size:15px;min-height:44px}
 .seg2 input:checked+label{background:var(--ink);color:var(--bg)}.seg2 input:focus-visible+label{outline:3px solid var(--hot);outline-offset:-3px}
 .rg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -76,7 +76,7 @@ body[data-im="s"] .ronly,body[data-im="r"] .sonly{display:none!important}
 @media(prefers-reduced-motion:no-preference){tr.sel td{transition:background .2s}}
 </style>
 </head>
-<body data-m="wrl" data-im="r">
+<body data-m="wrl" data-im="p">
 <section class="band">
 <h1>3-probe array spacing</h1>
 <p class="lede">Mansard &amp; Funke (1980) three-gauge separation. WRL uses the original 1980 rule as in the WRL spreadsheet; MF(3a) and MF(3b) use the spacing windows of Wenneker &amp; Hofland (2014). For a test matrix of depths and periods it finds the fewest fixed x<sub>12</sub> spacings that keep every case inside its window.</p>
@@ -91,16 +91,22 @@ body[data-im="s"] .ronly,body[data-im="r"] .sonly{display:none!important}
 <form class="card" id="f" autocomplete="off" onsubmit="return false">
 <fieldset><legend>Test conditions (model scale)</legend>
 <div class="seg2" role="radiogroup" aria-label="Input mode">
-<input type="radio" name="im" id="imS" value="s"><label for="imS">Single h, T</label>
-<input type="radio" name="im" id="imR" value="r" checked><label for="imR">Range</label>
+<input type="radio" name="im" id="imS" value="s"><label for="imS">Single</label>
+<input type="radio" name="im" id="imP" value="p" checked><label for="imP">Pairs</label>
+<input type="radio" name="im" id="imR" value="r"><label for="imR">Range</label>
 </div>
-<div class="sonly rg2"><label class="f">Water depth h<small>m</small><input id="h1" type="number" step="any" min="0" value="0.3"></label><label class="f">Wave period T<small>s</small><input id="t1" type="number" step="any" min="0" value="1.5"></label></div>
+<div class="sonly rg2"><label class="f">Water depth h<small>m</small><input id="h1" type="number" step="any" min="0" value="1"></label><label class="f">Wave period T<small>s</small><input id="t1" type="number" step="any" min="0" value="0.709"></label></div>
+<div class="ponly"><label class="f">Test conditions<small>one per line: depth h (m), wavemaker frequency f (Hz)</small><textarea id="pairs" rows="5">0.2, 0.91
+0.4, 1.19
+0.6, 1.33
+0.8, 1.39
+1.0, 1.41</textarea></label></div>
 <div class="ronly">
-<div class="rg"><label class="f">h min<small>m</small><input id="hmin" type="number" step="any" min="0" value="0.2"></label><label class="f">h max<small>m</small><input id="hmax" type="number" step="any" min="0" value="0.4"></label><label class="f">Steps<small>n</small><input id="hn" type="number" step="1" min="1" value="5"></label></div>
-<div class="rg"><label class="f">T min<small>s</small><input id="tmin" type="number" step="any" min="0" value="1"></label><label class="f">T max<small>s</small><input id="tmax" type="number" step="any" min="0" value="2"></label><label class="f">Steps<small>n</small><input id="tn" type="number" step="1" min="1" value="5"></label></div>
+<div class="rg"><label class="f">h min<small>m</small><input id="hmin" type="number" step="any" min="0" value="0.2"></label><label class="f">h max<small>m</small><input id="hmax" type="number" step="any" min="0" value="1"></label><label class="f">Steps<small>n</small><input id="hn" type="number" step="1" min="1" value="5"></label></div>
+<div class="rg"><label class="f">T min<small>s</small><input id="tmin" type="number" step="any" min="0" value="0.709"></label><label class="f">T max<small>s</small><input id="tmax" type="number" step="any" min="0" value="1.099"></label><label class="f">Steps<small>n</small><input id="tn" type="number" step="1" min="1" value="5"></label></div>
 <p class="note" style="margin:0">Changing a range refills the lists below; the lists can also be edited directly.</p>
-<label class="f">Water depths<small>m, comma separated</small><textarea id="dep">0.2, 0.25, 0.3, 0.35, 0.4</textarea></label>
-<label class="f">Wave periods<small>s, comma separated</small><textarea id="per">1, 1.25, 1.5, 1.75, 2</textarea></label>
+<label class="f">Water depths<small>m, comma separated</small><textarea id="dep">0.2, 0.4, 0.6, 0.8, 1</textarea></label>
+<label class="f">Wave periods<small>s, comma separated</small><textarea id="per">0.709, 0.8065, 0.904, 1.0015, 1.099</textarea></label>
 </div>
 </fieldset>
 <fieldset class="wonly"><legend>WRL tolerance</legend>
@@ -131,7 +137,7 @@ body[data-im="s"] .ronly,body[data-im="r"] .sonly{display:none!important}
 
 <section class="band stack-gap" style="padding-top:0">
 <div class="card"><h2>Condition number against wavelength</h2><p class="note">A = [e<sup>−ikx<sub>p</sub></sup>, e<sup>ikx<sub>p</sub></sup>] for probes at 0, x<sub>12</sub>, x<sub>12</sub>+x<sub>23</sub>; C = 2-norm condition number. Dots are the test cases on their assigned spacing.</p><div class="leg" id="leg"></div><div class="fig" style="min-height:320px"><svg id="cc" role="img" aria-label="Condition number against wavelength for each spacing group"></svg></div></div>
-<div class="card"><h2>Cases</h2><div class="scroll"><table><thead><tr><th>Depth (m)</th><th>T (s)</th><th>L (m)</th><th>x₁₂ min</th><th>x₁₂ max</th><th>Group</th><th>x₁₂</th><th>x₂₃</th><th>x₁₃</th><th>C</th><th>Setting</th></tr></thead><tbody id="cases"></tbody></table></div></div>
+<div class="card"><h2>Cases</h2><div class="scroll"><table><thead><tr><th>Depth (m)</th><th>T (s)</th><th>f (Hz)</th><th>L (m)</th><th>x₁₂ min</th><th>x₁₂ max</th><th>Group</th><th>x₁₂</th><th>x₂₃</th><th>x₁₃</th><th>C</th><th>Setting</th></tr></thead><tbody id="cases"></tbody></table></div></div>
 <div class="card"><h2>References</h2><ol class="refs">
 <li>Mansard, E.P.D. &amp; Funke, E.R. (1980). The measurement of incident and reflected spectra using a least squares method. <i>Proceedings of the 17th International Conference on Coastal Engineering</i>, Sydney, ASCE, 154–172. Origin of the three-gauge method and of the WRL spacing rule.</li>
 <li>Wenneker, I. &amp; Hofland, B. (2014). Optimal wave gauge spacing for reflection analysis. <i>Proceedings of the 34th International Conference on Coastal Engineering</i>, Seoul. Source of the MF(3a) and MF(3b) spacing windows.</li>
@@ -149,7 +155,7 @@ const M={'3a':{name:'MF(3a)',lo:L=>.04*L,hi:L=>.95*L,r:.5,txt:()=>'0.04L ≤ x<s
  '3b':{name:'MF(3b)',lo:L=>.05*L,hi:L=>2.96*L,r:.15,txt:()=>'0.05L ≤ x<sub>12</sub> ≤ 2.96L &nbsp;·&nbsp; x<sub>23</sub> = 0.15 x<sub>12</sub> &nbsp;·&nbsp; x<sub>13</sub> = 1.15 x<sub>12</sub>',src:'Wenneker &amp; Hofland (2014).'},
  'wrl':{name:'WRL',pick:1,lo:L=>wLo()*L,hi:L=>wHi()*L,r:1.5,txt:()=>`x<sub>12</sub> = L/10 &nbsp;·&nbsp; L/6 &lt; x<sub>13</sub> &lt; L/3, x<sub>13</sub> ≠ L/5, 3L/10 &nbsp;·&nbsp; x<sub>13</sub> chosen = (L/5 + 3L/10)/2 = L/4, so x<sub>23</sub> = 1.5 x<sub>12</sub>. For a range, cases share an array while x<sub>12</sub> stays within ±${tolv()} of L/10 (${wLo().toFixed(3)}L–${wHi().toFixed(3)}L); each group's x<sub>12</sub> is the mean of its cases' L/10.`,src:'Mansard &amp; Funke (1980), as implemented in the WRL spreadsheet (which uses Hunt (1979) for L; this page solves the dispersion relation exactly, within ~0.05%).'}};
 const COL=['#06222e','#ff2e7e','#0a7a5a','#7a5af8','#e07b00','#2a7fd4'];
-const f3=v=>Number.isFinite(v)?v.toFixed(3):'—',f4=v=>Number.isFinite(v)?v.toFixed(4):'—';
+const ft=v=>+(+v).toFixed(3),f3=v=>Number.isFinite(v)?v.toFixed(3):'—',f4=v=>Number.isFinite(v)?v.toFixed(4):'—';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kOf=(T,h)=>{const w=2*Math.PI/T;let k=Math.max(w*w/g,1e-6);for(let i=0;i<100;i++){const t=Math.tanh(k*h),f=g*k*t-w*w,df=g*t+g*k*h/Math.cosh(k*h)**2;let k1=k-f/df;if(!isFinite(k1)||k1<=0)k1=Math.max(k*.5,1e-6);if(Math.abs(k1-k)<1e-12*Math.max(1,k)){k=k1;break}k=k1}return k};
 const condC=(k,pos)=>{let re=0,im=0;for(const p of pos){re+=Math.cos(2*k*p);im+=Math.sin(2*k*p)}const s=Math.min(Math.hypot(re,im),pos.length-1e-12),n=pos.length;return Math.sqrt((n+s)/(n-s))};
@@ -160,11 +166,12 @@ document.body.dataset.m=mode;
 
 function plan(){
  const m=M[mode],dep=list('dep'),per=list('per'),cases=[];
- for(const h of dep)for(const T of per){const k=kOf(T,h),L=2*Math.PI/k;cases.push({h,T,k,L,lo:m.lo(L),hi:m.hi(L),x:NaN,gid:0})}
+ const prs=document.body.dataset.im==='p'?$('pairs').value.split(/\n+/).map(l=>l.split(/[\s,;]+/).map(Number)).filter(a=>a.length>=2&&a[0]>0&&a[1]>0).map(a=>[a[0],1/a[1]]):dep.flatMap(h=>per.map(T=>[h,T]));
+ for(const [h,T] of prs){const k=kOf(T,h),L=2*Math.PI/k;cases.push({h,T,k,L,lo:m.lo(L),hi:m.hi(L),x:NaN,gid:0})}
  const idx=cases.map((c,i)=>i).sort((a,b)=>cases[a].hi-cases[b].hi),groups=[];
  while(cases.some(c=>!(c.gid))){const rem=idx.filter(i=>!cases[i].gid),xc=cases[rem[0]].hi,cov0=rem.filter(i=>cases[i].lo<=xc&&xc<=cases[i].hi),cov=cov0.length?cov0:[rem[0]];groups.push({cov});cov.forEach(i=>cases[i].gid=groups.length)}
  let prev=NaN;groups.forEach((G,i)=>{const lo=Math.max(...G.cov.map(j=>cases[j].lo)),hi=Math.min(...G.cov.map(j=>cases[j].hi));if(m.pick)G.x=Math.min(Math.max(G.cov.reduce((a,j)=>a+.1*cases[j].L,0)/G.cov.length,lo),hi);
-  else{const tgt=parseFloat($('ctgt').value)||1.5;let best=null,first=null;for(let q=0;q<=1200;q++){const xx=lo+(hi-lo)*q/1200;let w=0;for(const j of G.cov)w=Math.max(w,condC(cases[j].k,[0,xx,xx*(1+m.r)]));if(!best||w<best.w-1e-6)best={x:xx,w};if(!first&&w<=tgt)first={x:xx,w}}G.x=(first||best).x}prev=G.x;G.x23=m.r*G.x;G.x13=G.x+G.x23;G.cov.forEach(j=>cases[j].x=G.x)});
+  else{const tgt=parseFloat($('ctgt').value)||1.5;let best=null,first=null;const ws=[];for(let q=0;q<=1200;q++){const xx=lo+(hi-lo)*q/1200;let w=0;for(const j of G.cov)w=Math.max(w,condC(cases[j].k,[0,xx,xx*(1+m.r)]));ws.push([xx,w]);if(!best||w<best.w-1e-6)best={x:xx,w};if(!first&&w<=tgt)first={x:xx,w}}if(!first){const near=ws.find(([xx,w])=>w<=best.w*1.1);first=near?{x:near[0],w:near[1]}:best}G.x=first.x}prev=G.x;G.x23=m.r*G.x;G.x13=G.x+G.x23;G.cov.forEach(j=>cases[j].x=G.x)});
  const std=groups.length?groups[0].x:NaN;
  cases.forEach(c=>{c.x23=m.r*c.x;c.x13=c.x+c.x23;c.C=condC(c.k,[0,c.x,c.x13]);c.std=std>=c.lo&&std<=c.hi});
  cases.sort((a,b)=>a.gid-b.gid||a.h-b.h||a.T-b.T);
@@ -174,15 +181,15 @@ function plan(){
 function render(){
  P=plan();const {m,cases,groups}=P,cmax=parseFloat($('cmax').value)||6;
  if(sel>=groups.length)sel=0;
- $('cond').innerHTML=`<b>${m.name}</b><p>${m.txt()}</p><p class="note">${m.src} Cases are grouped as in mansard_funke_probe_spacing_plan.m; within each group's allowed range, x<sub>12</sub> is the shortest spacing that keeps every case at or below the target C (the .m file takes the largest allowed x<sub>12</sub> instead, which sits at the window edge).</p>`;
+ $('cond').innerHTML=`<b>${m.name}</b><p>${m.txt()}</p><p class="note">${m.src} Cases are grouped as in mansard_funke_probe_spacing_plan.m; within each group's allowed range, x<sub>12</sub> is the shortest spacing that keeps every case at or below the target C, or, if none can, the shortest within 10% of the best achievable C (the .m file takes the largest allowed x<sub>12</sub> instead, which sits at the window edge).</p>`;
  if(!cases.length){$('head').textContent='Enter at least one depth and one period.';$('res').innerHTML=$('grp').innerHTML=$('cases').innerHTML='';$('fs').innerHTML=$('cc').innerHTML='';return}
- $('head').textContent=cases.length===1?`Spacing for h = ${f3(cases[0].h)} m, T = ${cases[0].T} s (L = ${f3(cases[0].L)} m)`:groups.length===1?`One fixed spacing covers all ${cases.length} cases.`:`${groups.length} fixed spacings are needed to cover all ${cases.length} cases.`;
+ $('head').textContent=cases.length===1?`Spacing for h = ${f3(cases[0].h)} m, T = ${ft(cases[0].T)} s, f = ${ft(1/cases[0].T)} Hz (L = ${f3(cases[0].L)} m)`:groups.length===1?`One fixed spacing covers all ${cases.length} ${document.body.dataset.im==='p'?'test conditions':'cases'}.`:`${groups.length} fixed spacings are needed to cover all ${cases.length} cases.`;
  const G0=groups[0];
  $('res').innerHTML=[['Standard x₁₂',f4(G0.x)],['x₂₃',f4(G0.x23)],['x₁₃',f4(G0.x13)],['Cases on standard',G0.cov.length+' / '+cases.length]].map(([a,b],i)=>`<div><div class="k">${a}</div><div class="big">${b}${i<3?'<small> m</small>':''}</div></div>`).join('');
  const rng=(G,key)=>{const v=G.cov.map(j=>P.cases.find(c=>c===cases.find(()=>0))||0);return ''};
  $('grp').innerHTML=groups.map((G,i)=>{const cs=cases.filter(c=>c.gid===i+1),d=cs.map(c=>c.h),t=cs.map(c=>c.T);
-  return `<tr class="pick${i===sel?' sel':''}" data-g="${i}" tabindex="0"><td><span class="chip" style="background:${COL[i%COL.length]}">${i+1}</span></td><td>${f4(G.x)}</td><td>${f4(G.x23)}</td><td>${f4(G.x13)}</td><td>${cs.length}</td><td>${f3(Math.min(...d))}–${f3(Math.max(...d))}</td><td>${Math.min(...t)}–${Math.max(...t)}</td><td>${i===0?'standard':'long-wave alternate'}</td></tr>`}).join('');
- $('cases').innerHTML=cases.map(c=>`<tr><td>${f3(c.h)}</td><td>${c.T}</td><td>${f3(c.L)}</td><td>${f4(c.lo)}</td><td>${f4(c.hi)}</td><td><span class="chip" style="background:${COL[(c.gid-1)%COL.length]}">${c.gid}</span></td><td>${f4(c.x)}</td><td>${f4(c.x23)}</td><td>${f4(c.x13)}</td><td class="${c.C>cmax?'fail':''}">${c.C.toFixed(2)}</td><td class="l">${c.std?`Keep standard x₁₂ = ${f4(P.std)} m`:`Use x₁₂ = ${f4(c.x)} m (group ${c.gid})`}</td></tr>`).join('');
+  return `<tr class="pick${i===sel?' sel':''}" data-g="${i}" tabindex="0"><td><span class="chip" style="background:${COL[i%COL.length]}">${i+1}</span></td><td>${f4(G.x)}</td><td>${f4(G.x23)}</td><td>${f4(G.x13)}</td><td>${cs.length}</td><td>${f3(Math.min(...d))}–${f3(Math.max(...d))}</td><td>${ft(Math.min(...t))}–${ft(Math.max(...t))}</td><td>${i===0?'standard':'long-wave alternate'}</td></tr>`}).join('');
+ $('cases').innerHTML=cases.map(c=>`<tr><td>${f3(c.h)}</td><td>${ft(c.T)}</td><td>${ft(1/c.T)}</td><td>${f3(c.L)}</td><td>${f4(c.lo)}</td><td>${f4(c.hi)}</td><td><span class="chip" style="background:${COL[(c.gid-1)%COL.length]}">${c.gid}</span></td><td>${f4(c.x)}</td><td>${f4(c.x23)}</td><td>${f4(c.x13)}</td><td class="${c.C>cmax?'fail':''}">${c.C.toFixed(2)}</td><td class="l">${c.std?`Keep standard x₁₂ = ${f4(P.std)} m`:`Use x₁₂ = ${f4(c.x)} m (group ${c.gid})`}</td></tr>`).join('');
  drawFlume();drawCond();drawWrlNote();
 }
 
@@ -235,9 +242,9 @@ function drawCond(){
  s.innerHTML=o;
 }
 
-const setIm=v=>{document.body.dataset.im=v;try{localStorage.setItem('mfim',v)}catch(_){}render()};
-$('imS').addEventListener('change',()=>setIm('s'));$('imR').addEventListener('change',()=>setIm('r'));
-try{if(localStorage.getItem('mfim')==='s'){$('imS').checked=true;document.body.dataset.im='s'}}catch(e){}
+const setIm=v=>{document.body.dataset.im=v;try{localStorage.setItem('mfim2',v)}catch(_){}render()};
+$('imS').addEventListener('change',()=>setIm('s'));$('imP').addEventListener('change',()=>setIm('p'));$('imR').addEventListener('change',()=>setIm('r'));
+try{const v=localStorage.getItem('mfim2');if(v==='s'||v==='r'){$('im'+v.toUpperCase()).checked=true;document.body.dataset.im=v}}catch(e){}
 for(const id of ['m3a','m3b','mwrl'])$(id).addEventListener('change',e=>{mode=e.target.value;document.body.dataset.m=mode;sel=0;try{localStorage.setItem('mf3m',mode)}catch(_){}render()});
 const lin=(a,b,n)=>{n=Math.max(1,Math.round(n));return n===1?[a]:[...Array(n)].map((_,i)=>+(a+(b-a)*i/(n-1)).toFixed(4))};
 $('f').addEventListener('input',e=>{$('toast').textContent='';const id=e.target.id;
@@ -246,9 +253,9 @@ $('f').addEventListener('input',e=>{$('toast').textContent='';const id=e.target.
  render()});
 $('grp').addEventListener('click',e=>{const r=e.target.closest('tr[data-g]');if(!r)return;sel=+r.dataset.g;render()});
 $('grp').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-g]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=+r.dataset.g;render()}});
-$('def').addEventListener('click',()=>{$('hmin').value='0.2';$('hmax').value='0.4';$('hn').value='5';$('tmin').value='1';$('tmax').value='2';$('tn').value='5';$('dep').value='0.2, 0.25, 0.3, 0.35, 0.4';$('per').value='1, 1.25, 1.5, 1.75, 2';$('cmax').value='6';$('ctgt').value='1.5';$('tol').value='0.02';render()});
+$('def').addEventListener('click',()=>{$('pairs').value='0.2, 0.91\n0.4, 1.19\n0.6, 1.33\n0.8, 1.39\n1.0, 1.41';$('h1').value='1';$('t1').value='0.709';$('hmin').value='0.2';$('hmax').value='1';$('hn').value='5';$('tmin').value='0.709';$('tmax').value='1.099';$('tn').value='5';$('dep').value='0.2, 0.4, 0.6, 0.8, 1';$('per').value='0.709, 0.8065, 0.904, 1.0015, 1.099';$('cmax').value='6';$('ctgt').value='1.5';$('tol').value='0.02';render()});
 $('cp').addEventListener('click',async()=>{
- const rows=[['method','depth_m','period_s','wavelength_m','x12_min_m','x12_max_m','group','x12_m','x23_m','x13_m','condition']].concat(P.cases.map(c=>[P.m.name,c.h,c.T,c.L.toFixed(4),c.lo.toFixed(4),c.hi.toFixed(4),c.gid,c.x.toFixed(4),c.x23.toFixed(4),c.x13.toFixed(4),c.C.toFixed(2)]));
+ const rows=[['method','depth_m','period_s','freq_hz','wavelength_m','x12_min_m','x12_max_m','group','x12_m','x23_m','x13_m','condition']].concat(P.cases.map(c=>[P.m.name,c.h,ft(c.T),ft(1/c.T),c.L.toFixed(4),c.lo.toFixed(4),c.hi.toFixed(4),c.gid,c.x.toFixed(4),c.x23.toFixed(4),c.x13.toFixed(4),c.C.toFixed(2)]));
  try{await navigator.clipboard.writeText(rows.map(r=>r.join(',')).join('\n'));$('toast').textContent='Cases copied as CSV.'}catch(e){$('toast').textContent='Copy blocked by the browser.'}
 });
 const ro=new ResizeObserver(()=>{drawFlume();drawCond()});ro.observe($('fs'));ro.observe($('cc'));
